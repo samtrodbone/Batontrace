@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thought-baton/thought-baton/schema/hop-record.schema.json",
+  "title": "HopRecord",
+  "description": "Single gate stamp on a ThoughtBaton",
+  "type": "object",
+  "required": ["seq", "gateId", "status", "timestamp"],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero- or one-based sequence number"
+    },
+    "gateId": {
+      "type": "string",
+      "description": "Identifier of the gate that produced this hop"
+    },
+    "moduleName": {
+      "type": "string",
+      "description": "Optional name of the implementing module"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PROVEN", "BYPASSED", "VETOED", "BROKEN_WIRE", "FAILED", "REPAIRED"],
+      "description": "Outcome of the gate for this baton"
+    },
+    "inputDigest": {
+      "type": "string",
+      "description": "Optional digest of the input state"
+    },
+    "outputDigest": {
+      "type": "string",
+      "description": "Optional digest of the output state"
+    },
+    "deltaSummary": {
+      "type": "string",
+      "description": "Optional short human-readable summary of the change"
+    },
+    "latencyMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "description": "Optional structured evidence payload",
+      "type": ["object", "null"]
+    }
+  },
+  "additionalProperties": false
+}

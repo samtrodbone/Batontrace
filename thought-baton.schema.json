@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thought-baton/thought-baton/schema/thought-baton.schema.json",
+  "title": "ThoughtBaton",
+  "description": "Propagated marker token for end-to-end gate integrity verification",
+  "type": "object",
+  "required": ["markerCode", "batonId", "requiredGates", "hops", "createdAt"],
+  "properties": {
+    "markerCode": {
+      "type": "string",
+      "description": "Short human-readable marker identifier",
+      "examples": ["BTN-A4F2", "BTN-7F3A"]
+    },
+    "batonId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier for this baton instance"
+    },
+    "claimedTrait": {
+      "type": "string",
+      "description": "Optional semantic claim the execution is establishing"
+    },
+    "requiredGates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Ordered list of gates that must be accounted for"
+    },
+    "gateInstructions": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Optional ordered list of gate instructions"
+    },
+    "hops": {
+      "type": "array",
+      "items": { "$ref": "hop-record.schema.json" },
+      "description": "Append-only ordered list of hop records"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "signature": {
+      "type": "string",
+      "description": "Optional cryptographic signature over the baton"
+    }
+  },
+  "additionalProperties": false
+}
